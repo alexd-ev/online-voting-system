@@ -38,7 +38,7 @@ aws login
 ```
 Before running script, edit the AWS region in [`create_table_with_items.py:5`](create_table_with_items.py#L5), then run the DynamoDB script:
 ```bash
-python create_table_with_items.py
+python scripts/create_table_with_items.py
 ```
 
 ### Lambda
@@ -85,7 +85,7 @@ Before uploading the static frontend, paste the first API endpoint URL from the 
 ```
 This policy is needed to allow the browser to view the [`script.js`](script.js) file, so [`index.html`](index.html) can pull the script. Under 'Objects' can upload the [`index.html`](index.html) and [`index.html`](index.html) files. Finally open 'index.html'. If done via Python, before running the script, edit the AWS region in [`create_bucket_with_objects.py:7`](create_bucket_with_objects.py#L7) and the AWS account ID and region in [`create_bucket_with_objects.py:8`](create_bucket_with_objects.py#L8) for the bucket name, then run the S3 script:
 ```bash
-python create_bucket_with_objects.py
+python scripts/create_bucket_with_objects.py
 ```
 
 Because CORS was configured with *, any website can send requests to the created API. While this is okay as there is no sensitive data, browsers enforce restrictions on cross-origin requests that include credentials such as authentication headers. If the server responds with `Access-Control-Allow-Origin: *`, the browser will block requests that include credentials. For good practice it is best to specify the explicit hosted S3 frontend as the only allowed origin. This needs to be updated in Lambda and API Gateway to reflect the change. Replace * in [`voting_system_lambda.py:9`](voting_system_lambda.py#L9) to the object URL under 'index.html' without the '/index.html' suffix and again for the API under '/voting-system' enable CORS with 'OPTIONS' and 'POST' with the same object URL under 'index.html' without the '/index.html' suffix.
@@ -104,8 +104,9 @@ online-voting-system/
 ├── .venv/                                  - Local Python virtual environment
 ├── images/
 │   └── *.png                               - Documentation images
-├── create_bucket_with_objects.py           - S3 bucket creation with file uploads
-├── create_table_with_items.py              - DynamoDB table creation with id and count pairs
+├── scripts/
+│   ├── create_bucket_with_objects.py       - S3 bucket creation with file uploads
+│   └── create_table_with_items.py          - DynamoDB table creation with id and count pairs
 ├── index.html                              - User interface markup
 ├── LICENSE                                 - GPL-3.0 licence
 ├── README.md                               - Documentation
