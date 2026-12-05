@@ -107,9 +107,9 @@ online-voting-system/
 ├── scripts/
 │   ├── create_bucket_with_objects.py       - S3 bucket creation with file uploads
 │   └── create_table_with_items.py          - DynamoDB table creation with id and count pairs
-├── index.html                              - User interface markup
 ├── LICENSE                                 - GPL-3.0 licence
 ├── README.md                               - Documentation
+├── index.html                              - User interface markup
 ├── requirements.txt                        - Python pip required project packages
 ├── script.js                               - API interfacing and chart rendering
 └── voting_system_lambda.py                 - Lambda function with request handlers
