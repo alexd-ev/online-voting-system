@@ -83,7 +83,7 @@ Before uploading the static frontend, paste the first API endpoint URL from the 
     ]
 }
 ```
-This policy is needed to allow the browser to view the [`script.js`](script.js) file, so [`index.html`](index.html) can pull the script. Under 'Objects' can upload the [`index.html`](index.html) and [`index.html`](index.html) files. Finally open 'index.html'. If done via Python, before running the script, edit the AWS region in [`create_bucket_with_objects.py:7`](scripts/create_bucket_with_objects.py#L7) and the AWS account ID and region in [`create_bucket_with_objects.py:8`](scripts/create_bucket_with_objects.py#L8) for the bucket name, then run the S3 script:
+This policy is needed to allow the browser to view the [`script.js`](script.js) file, so [`index.html`](index.html) can pull the script. Under 'Objects' can upload the [`index.html`](index.html) and [`index.html`](index.html) files. Finally open 'index.html'. If done via Python, before running the script, edit the AWS region in [`create_bucket_with_objects.py:7`](scripts/create_bucket_with_objects.py#L8) and the AWS account ID and region in [`create_bucket_with_objects.py:8`](scripts/create_bucket_with_objects.py#L9) for the bucket name, then run the S3 script:
 ```bash
 python scripts/create_bucket_with_objects.py
 ```
