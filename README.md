@@ -10,7 +10,7 @@ My online voting system written in vanilla JavaScript. It is a static frontend w
 
 ## Technical Specification
 ### DynamoDB
-Create a DynamoDB table with the items. This can be done manually through the AWS Management Console or via a Python script. If done manually, name it 'voting_table' and give a partition key of 'id' (String). Create the eight items from the `candidates` list in [`create_table_with_items.py:10`](create_table_with_items.py#L10) with number attribute 'count' and set them all to 0. Otherwise [Python](https://www.python.org/about/) and the [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) is required. Then can create a virtual environment with the boto3 library and activate, then run via IDE (edit the below first) or create a virtual environment by running this command a terminal:
+Create a DynamoDB table with the items. This can be done manually through the AWS Management Console or via a Python script. If done manually, name it 'voting_table' and give a partition key of 'id' (String). Create the eight items from the `candidates` list in [`create_table_with_items.py:10`](scripts/create_table_with_items.py#L10) with number attribute 'count' and set them all to 0. Otherwise [Python](https://www.python.org/about/) and the [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) is required. Then can create a virtual environment with the boto3 library and activate, then run via IDE (edit the below first) or create a virtual environment by running this command a terminal:
 #### macOS/Linux/WSL
 ```bash
 python3 -m venv .venv
@@ -36,7 +36,7 @@ Authenticate with AWS:
 ```bash
 aws login
 ```
-Before running script, edit the AWS region in [`create_table_with_items.py:5`](create_table_with_items.py#L5), then run the DynamoDB script:
+Before running script, edit the AWS region in [`create_table_with_items.py:5`](scripts/create_table_with_items.py#L5), then run the DynamoDB script:
 ```bash
 python scripts/create_table_with_items.py
 ```
@@ -83,7 +83,7 @@ Before uploading the static frontend, paste the first API endpoint URL from the 
     ]
 }
 ```
-This policy is needed to allow the browser to view the [`script.js`](script.js) file, so [`index.html`](index.html) can pull the script. Under 'Objects' can upload the [`index.html`](index.html) and [`index.html`](index.html) files. Finally open 'index.html'. If done via Python, before running the script, edit the AWS region in [`create_bucket_with_objects.py:7`](create_bucket_with_objects.py#L7) and the AWS account ID and region in [`create_bucket_with_objects.py:8`](create_bucket_with_objects.py#L8) for the bucket name, then run the S3 script:
+This policy is needed to allow the browser to view the [`script.js`](script.js) file, so [`index.html`](index.html) can pull the script. Under 'Objects' can upload the [`index.html`](index.html) and [`index.html`](index.html) files. Finally open 'index.html'. If done via Python, before running the script, edit the AWS region in [`create_bucket_with_objects.py:7`](scripts/create_bucket_with_objects.py#L7) and the AWS account ID and region in [`create_bucket_with_objects.py:8`](scripts/create_bucket_with_objects.py#L8) for the bucket name, then run the S3 script:
 ```bash
 python scripts/create_bucket_with_objects.py
 ```
